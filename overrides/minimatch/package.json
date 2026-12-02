@@ -1,6 +1,6 @@
 {
   "name": "minimatch",
-  "version": "11.0.3",
+  "version": "11.0.10",
   "private": true,
   "description": "Callable CommonJS facade for minimatch 11. ESLint 9 plugins still invoke the v3 default export.",
   "main": "./index.cjs",
@@ -19,6 +19,6 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "minimatch-11": "npm:minimatch@11.0.3"
+    "minimatch-11": "npm:minimatch@11.0.10"
   }
 }
