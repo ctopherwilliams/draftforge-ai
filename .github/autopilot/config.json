@@ -1,0 +1,9 @@
+{
+  "required": [
+    "security review",
+    "code quality review",
+    "npm run check",
+    "Fail-closed live-control release gate"
+  ],
+  "postMerge": []
+}
