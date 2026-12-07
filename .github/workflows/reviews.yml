@@ -82,6 +82,7 @@ jobs:
       - name: changed-code SAST (Semgrep)
         if: ${{ !cancelled() }}
         run: |
+          if [ "${DOCS_ONLY:-false}" = "true" ]; then echo "docs-only change, skipping this step"; exit 0; fi
           set -euo pipefail
           pipx install --quiet semgrep==1.188.0
           semgrep scan --metrics=off --disable-version-check --disable-nosem \
@@ -96,6 +97,7 @@ jobs:
       - name: dependency review (changed lockfiles and requirements)
         if: ${{ !cancelled() }}
         run: |
+          if [ "${DOCS_ONLY:-false}" = "true" ]; then echo "docs-only change, skipping this step"; exit 0; fi
           set -euo pipefail
           rc=0
           while IFS= read -r f; do
@@ -138,3 +140,19 @@ jobs:
       - name: project tests
         if: ${{ !cancelled() && hashFiles('.github/autopilot/tests.sh') != '' }}
         run: bash .github/autopilot/tests.sh
+
+
+  # Blocking AI review (Chris, 2026-12-06): an LLM reviews the diff for
+  # security and quality and submits APPROVE or REQUEST_CHANGES. Shared,
+  # tested workflow in ctopherwilliams/autopilot-workflows. Fails closed
+  # with no AI key. Reported as "ai review / verdict". Required only after
+  # a green run in this repo.
+  ai:
+    name: ai review
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ctopherwilliams/autopilot-workflows/.github/workflows/ai-review.yml@588457bbaa53ce905013f64f5a524fe32949cc7a
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

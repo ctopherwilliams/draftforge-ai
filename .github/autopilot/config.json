@@ -3,7 +3,8 @@
     "security review",
     "code quality review",
     "npm run check",
-    "Fail-closed live-control release gate"
+    "Fail-closed live-control release gate",
+    "ai review / verdict"
   ],
   "postMerge": []
 }
